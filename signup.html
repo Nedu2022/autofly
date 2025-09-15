@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/signup.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Left Hero Section -->
+      <div class="hero-section">
+        <div class="airplane-container">
+          <div class="airplane"></div>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">Find Better<br />Flight Deals</h1>
+          <p class="hero-subtitle">
+            Track prices, get alerts, and never overpay for flights again
+          </p>
+
+          <ul class="feature-list">
+            <li>Real-time price tracking</li>
+            <li>Instant deal notifications</li>
+            <li>Compare 500+ airlines</li>
+            <li>Save up to 40% on flights</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Form Section -->
+      <div class="form-section">
+        <div class="form-container">
+          <div class="brand">
+            <div class="brand-icon">✈</div>
+            <div class="brand-name">AutoFly</div>
+          </div>
+
+          <div class="form-header">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-subtitle">Start tracking flight prices in seconds</p>
+          </div>
+
+          <form class="signup-form" id="signupForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  class="form-input"
+                  placeholder="John"
+                  required
+                />
+                <p id="firstNameError" class="error-text"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  class="form-input"
+                  placeholder="Smith"
+                  required
+                />
+                <p id="lastNameError" class="error-text"></p>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                placeholder="john@example.com"
+                required
+              />
+              <p id="emailError" class="error-text"></p>
+            </div>
+
+            <div class="form-group">
+              <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  class="form-input"
+                  placeholder="••••••••"
+                  required
+                />
+                <p id="passwordError" class="error-text"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+          </form>
+
+          <div class="modal-overlay" id="errorModal">
+            <div class="error-modal">
+              <button class="close-x">&times;</button>
+
+              <div class="error-icon">!</div>
+
+              <h3 class="error-title">Validation Error</h3>
+
+              <p class="error-message" id="errorMessage"></p>
+
+              <button class="modal-button">OK</button>
+            </div>
+          </div>
+
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+          <div class="login-link">
+            Already have an account? <a href="/login.html">Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="loader">
+      <div class="cloud">☁️</div>
+      <div class="cloud">☁️</div>
+
+      <div class="airplane-2">✈️</div>
+
+      <div class="loading-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+    <script type="module" src="./js/signup.js"></script>
+  </body>
+</html>

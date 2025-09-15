@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+    <!-- User Header -->
+    <div class="user-header">
+        <div class="user-header-content">
+            <div class="logo">
+               AutoFly
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName"></div>
+                        <div class="user-email" id="userEmail"></div>
+                    </div>
+                </div>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Flight Finder</h1>
+            <p>Discover extraordinary flight deals around the globe</p>
+        </div>
+<div class="search-container">
+            <form id="flightSearchForm">
+                <div class="form-grid">
+                    <!-- Departure and Destination -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from">From</label>
+                            <input type="text" id="origin" placeholder="Departure city or airport" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="to">To</label>
+                            <input type="text" id="to" placeholder="Destination city or airport" required>
+                        </div>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departure">Departure Date</label>
+                            <input type="date" id="departure" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return">Return Date (Optional)</label>
+                            <input type="date" id="return">
+                        </div>
+                    </div>
+
+                    <!-- Passengers -->
+                    <div class="form-row full">
+                        <label>Passengers</label>
+                        <div class="passengers-row">
+                            <div class="passenger-selector">
+                                <label>Adults (12+)</label>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn">−</button>
+                                    <span class="counter-value" id="adults">1</span>
+                                    <button type="button" class="counter-btn">+</button>
+                                </div>
+                            </div>
+                            <div class="passenger-selector">
+                                <label>Children (2-11)</label>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn" onclick="updateCounter('children', -1)">−</button>
+                                    <span class="counter-value" id="children">0</span>
+                                    <button type="button" class="counter-btn" onclick="updateCounter('children', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Travel Class and Flight Type -->
+                    <div class="preferences-row">
+                        <div class="form-group">
+                            <label for="class">Travel Class</label>
+                            <select id="class" required>
+                                <option value="economy">Economy</option>
+                                <option value="premium-economy">Premium Economy</option>
+                                <option value="business">Business</option>
+                                <option value="first">First Class</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stops">Flight Type</label>
+                            <select id="stops">
+                                <option value="any">Any number of stops</option>
+                                <option value="nonstop">Non-stop only</option>
+                                <option value="1stop">Up to 1 stop</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="search-btn">Search Flights</button>
+            </form>
+        </div>
+        <div class="filters-container" id="filtersContainer" style="display: none;">
+            <div class="filters">
+                <span>Sort by:</span>
+                <button class="filter-btn active" data-sort="cheapest">Cheapest First</button>
+                <button class="filter-btn" data-sort="fastest">Fastest First</button>
+                <button class="filter-btn" data-sort="expensive">Most Expensive</button>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <div class="results-header">
+                <div class="results-count" id="resultsCount">Search for flights to see results</div>
+            </div>
+            <div id="flightResults">
+                <div class="no-results">
+                    <h3>Ready to explore the world?</h3>
+                    <p>Enter your travel details above and let us find the perfect flight for your next adventure.</p>
+                </div>
+            </div>
+        </div>
+<div class="about-creator">
+        <h1>
+  Meet the Creator Behind <span>AutoFly</span>
+</h1>
+  <p>
+    I’m <strong>Chinedu Nwabuokei</strong>, a Software Engineer from Nigeria. 
+    I noticed how stressful it is to search for flights — switching between sites, comparing prices, and wasting time.
+  </p>
+
+  <p>
+    I built <strong>AutoFly</strong> to fix this. Enter your trip details and instantly see airlines, prices, and flight times — 
+    with options to sort by cheapest or fastest.
+  </p>
+
+  <p>
+    The goal is simple: make booking flights <strong>faster, easier, and more affordable</strong>.
+  </p>
+</div>
+
+    </div>
+
+    <!-- <script>
+        // Sample flight data for demonstration
+        const sampleFlights = [
+            {
+                airline: "SkyWings", 
+                logo: "SW",
+                departure: { code: "NYC", name: "New York", time: "08:30" },
+                arrival: { code: "LAX", name: "Los Angeles", time: "11:45" },
+                duration: "5h 15m",
+                stops: "Non-stop",
+                price: 299
+            },
+            {
+                airline: "AeroFly", 
+                logo: "AF",
+                departure: { code: "NYC", name: "New York", time: "14:20" },
+                arrival: { code: "LAX", name: "Los Angeles", time: "19:10" },
+                duration: "6h 50m",
+                stops: "1 stop",
+                price: 249
+            },
+            {
+                airline: "CloudJet", 
+                logo: "CJ",
+                departure: { code: "NYC", name: "New York", time: "06:15" },
+                arrival: { code: "LAX", name: "Los Angeles", time: "09:30" },
+                duration: "5h 15m",
+                stops: "Non-stop",
+                price: 399
+            },
+            {
+                airline: "WindAir", 
+                logo: "WA",
+                departure: { code: "NYC", name: "New York", time: "16:45" },
+                arrival: { code: "LAX", name: "Los Angeles", time: "21:55" },
+                duration: "7h 10m",
+                stops: "1 stop",
+                price: 199
+            },
+            {
+                airline: "FastWings", 
+                logo: "FW",
+                departure: { code: "NYC", name: "New York", time: "12:00" },
+                arrival: { code: "LAX", name: "Los Angeles", time: "14:45" },
+                duration: "4h 45m",
+                stops: "Non-stop",
+                price: 459
+            }
+        ];
+
+        let currentFlights = [];
+        let currentSort = 'cheapest';
+
+        // Sample user data - in a real app, this would come from your authentication system
+        const currentUser = {
+            name: "John Doe",
+            email: "john.doe@example.com",
+            initials: "JD"
+        };
+
+        // Initialize user info
+        function initializeUser() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = currentUser.initials;
+        }
+
+        // Logout function
+        function logout() {
+            const confirmation = confirm('Are you sure you want to logout?');
+            if (confirmation) {
+                // In a real app, you would:
+                // 1. Clear authentication tokens
+                // 2. Clear user session data
+                // 3. Redirect to login page
+                
+                alert('Logging out... Redirecting to login page.');
+                // window.location.href = '/login';
+            }
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('departureDate').min = today;
+        document.getElementById('returnDate').min = today;
+
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            searchFlights();
+        });
+
+        function searchFlights() {
+            const departure = document.getElementById('departure').value;
+            const destination = document.getElementById('destination').value;
+            const departureDate = document.getElementById('departureDate').value;
+            
+            if (!departure || !destination || !departureDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('flightResults').innerHTML = `
+                <div class="loading">
+                    <h3>Searching flights...</h3>
+                    <p>Finding the best deals for your journey</p>
+                </div>
+            `;
+            document.getElementById('filtersContainer').style.display = 'block';
+            document.getElementById('resultsCount').textContent = 'Searching...';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // Update sample data with user inputs
+                currentFlights = sampleFlights.map(flight => ({
+                    ...flight,
+                    departure: { ...flight.departure, code: departure.substring(0, 3).toUpperCase(), name: departure },
+                    arrival: { ...flight.arrival, code: destination.substring(0, 3).toUpperCase(), name: destination }
+                }));
+
+                displayFlights(currentFlights);
+            }, 2500);
+        }
+
+        function displayFlights(flights) {
+            const resultsDiv = document.getElementById('flightResults');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            if (flights.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="no-results">
+                        <h3>No flights found</h3>
+                        <p>Try adjusting your search criteria or explore different destinations.</p>
+                    </div>
+                `;
+                resultsCount.textContent = 'No results found';
+                return;
+            }
+
+            resultsCount.textContent = `Found ${flights.length} amazing flights`;
+            
+            resultsDiv.innerHTML = flights.map(flight => `
+                <div class="flight-card">
+                    <div class="flight-info">
+                        <div class="route-info">
+                            <div class="airport">
+                                <div class="airport-code">${flight.departure.code}</div>
+                                <div class="airport-name">${flight.departure.name}</div>
+                                <div class="time">${flight.departure.time}</div>
+                            </div>
+                            <div class="flight-path">
+                                <div class="flight-line"></div>
+                                <div class="duration">${flight.duration}</div>
+                            </div>
+                            <div class="airport">
+                                <div class="airport-code">${flight.arrival.code}</div>
+                                <div class="airport-name">${flight.arrival.name}</div>
+                                <div class="time">${flight.arrival.time}</div>
+                            </div>
+                        </div>
+                        <div class="airline">
+                            <div class="airline-logo">${flight.logo}</div>
+                            <div class="airline-name">${flight.airline}</div>
+                        </div>
+                        <div class="flight-duration">
+                            <div class="duration-time">${flight.duration}</div>
+                            <div class="stops">${flight.stops}</div>
+                        </div>
+                        <div class="price-section">
+                            <div class="price">${flight.price}</div>
+                            <button class="select-btn" onclick="selectFlight('${flight.airline}', ${flight.price})">Select</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectFlight(airline, price) {
+            // Create a more sophisticated selection modal
+            const confirmation = confirm(`🎉 Great choice!\n\nAirline: ${airline}\nPrice: ${price}\n\nWould you like to proceed to booking?`);
+            if (confirmation) {
+                alert('Redirecting to secure booking portal...');
+            }
+        }
+
+        // Sort functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const sortType = this.dataset.sort;
+                currentSort = sortType;
+                sortFlights(sortType);
+            });
+        });
+
+        function sortFlights(sortType) {
+            if (currentFlights.length === 0) return;
+
+            let sortedFlights = [...currentFlights];
+            
+            switch(sortType) {
+                case 'cheapest':
+                    sortedFlights.sort((a, b) => a.price - b.price);
+                    break;
+                case 'expensive':
+                    sortedFlights.sort((a, b) => b.price - a.price);
+                    break;
+                case 'fastest':
+                    sortedFlights.sort((a, b) => {
+                        const getDurationInMinutes = (duration) => {
+                            const parts = duration.split(' ');
+                            const hours = parseInt(parts[0]) || 0;
+                            const minutes = parseInt(parts[1]) || 0;
+                            return hours * 60 + minutes;
+                        };
+                        return getDurationInMinutes(a.duration) - getDurationInMinutes(b.duration);
+                    });
+                    break;
+            }
+            
+            displayFlights(sortedFlights);
+        }
+
+        // Update return date minimum when departure date changes
+        document.getElementById('departureDate').addEventListener('change', function() {
+            document.getElementById('returnDate').min = this.value;
+        });
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUser();
+        });
+
+        // Add subtle parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            document.body.style.transform = `translateY(${rate}px)`;
+        });
+    </script> -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

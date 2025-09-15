@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFly - Login Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/login.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <!-- Left side - Airplane section -->
+      <div class="airplane-section">
+        <div class="airplane-image"></div>
+        <div class="airplane-overlay">
+          <h2 class="overlay-title">Welcome Back!</h2>
+          <p class="overlay-subtitle">Your next adventure awaits</p>
+        </div>
+      </div>
+
+      <!-- Right side - Login form -->
+      <div class="login-section">
+        <div class="login-card">
+          <div class="brand">
+            <div class="brand-icon">✈</div>
+            <div class="brand-name">AutoFly</div>
+          </div>
+
+          <div class="login-text">
+            <h1 class="login-title">Welcome Back! 👋</h1>
+            <p class="login-subtitle">Find the best flight deals</p>
+          </div>
+
+
+          <form class="login-form" id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                placeholder="Enter your email"
+                required
+              />
+              <p id="emailError" class="error-text"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+              />
+              <p id="passwordError" class="error-text"></p>
+            </div>
+
+            <button type="submit" id="login-btn" class="btn-primary">
+              Login
+            </button>
+          </form>
+
+          <div class="modal-overlay" id="errorModal">
+            <div class="error-modal">
+              <button class="close-x">&times;</button>
+
+              <div class="error-icon">!</div>
+
+              <h3 class="error-title">Validation Error</h3>
+
+              <p class="error-message" id="errorMessage"></p>
+
+              <button class="modal-button">OK</button>
+            </div>
+          </div>
+
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+          <div class="signup-link">
+            <p>Don't have an account? <a href="/signup.html">Sign up now</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+        <div class="loader">
+      <div class="cloud">☁️</div>
+      <div class="cloud">☁️</div>
+
+      <div class="airplane-2">✈️</div>
+
+      <div class="loading-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+    <script type="module" src="./js/login.js"></script>
+  </body>
+</html>
